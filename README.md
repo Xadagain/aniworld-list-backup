@@ -6,13 +6,13 @@ Supported domains: `aniworld.to` and `aniworld.cc`.
 
 ## Features
 
-- Reads your Watchlist and Subscriptions automatically when you visit their respective pages.
+- Reads all pages of your Watchlist and Subscriptions automatically when you visit their respective lists.
 - Saves both lists together to `Downloads/AniWorld-Backup/aniworld-lists.json`.
 - Replaces the previous backup with the latest data instead of creating additional files.
 - Removes its backup downloads from Firefox's download history while keeping the file itself.
 - Provides a manual export through the extension toolbar button.
 
-The extension does not open pages itself and does not synchronize in the background. It saves the data Firefox can see when you visit the two list pages.
+The extension fetches additional list pages from AniWorld in the same signed-in session. It does not open tabs or synchronize in the background. If a list page cannot be read, the previous backup for that list is kept.
 
 ## Usage
 

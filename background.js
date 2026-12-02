@@ -1,24 +1,29 @@
 const BACKUP_KEY = "backup";
 const EXPORT_STATUS_KEY = "exportStatus";
+let pendingBackup = Promise.resolve();
 
-browser.runtime.onMessage.addListener(async (message) => {
-  if (message.type === "save-list") {
+browser.runtime.onMessage.addListener((message) => {
+  if (message.type !== "save-list" && message.type !== "export-backup") {
+    return;
+  }
+
+  const operation = pendingBackup.then(async () => {
     const existing = await browser.storage.local.get(BACKUP_KEY);
     const backup = existing[BACKUP_KEY] || createEmptyBackup();
 
-    backup[message.listType] = message.entries;
-    backup.updatedAt = new Date().toISOString();
-    await browser.storage.local.set({ [BACKUP_KEY]: backup });
-    const download = await downloadBackup(backup);
-    return { backup, download };
-  }
+    if (message.type === "save-list") {
+      backup[message.listType] = message.entries;
+      backup.updatedAt = new Date().toISOString();
+      await browser.storage.local.set({ [BACKUP_KEY]: backup });
+    }
 
-  if (message.type === "export-backup") {
-    const existing = await browser.storage.local.get(BACKUP_KEY);
-    const backup = existing[BACKUP_KEY] || createEmptyBackup();
     const download = await downloadBackup(backup);
     return { backup, download };
-  }
+  });
+
+  // Both lists may finish reading at once. Merge each into the latest stored backup.
+  pendingBackup = operation.catch(() => {});
+  return operation;
 });
 
 function createEmptyBackup() {

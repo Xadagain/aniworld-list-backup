@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
   "name": "AniWorld List Backup",
-  "version": "1.0.6",
+  "version": "1.0.8",
   "description": "Backs up your watchlist and subscriptions locally as JSON.",
   "permissions": ["storage", "downloads"],
   "host_permissions": ["https://aniworld.to/*", "https://aniworld.cc/*"],
   "icons": {
     "48": "icons/backup.svg",
-    "96": "icons/backup.svg"
+    "96": "icons/backup.svg",
+    "128": "icons/backup-128.png"
   },
   "action": {
     "default_title": "AniWorld List Backup",
